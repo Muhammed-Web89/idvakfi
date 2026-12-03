@@ -1,49 +1,73 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { NextIntlClientProvider, hasLocale } from 'next-intl'
-import { getMessages } from 'next-intl/server'
-import { routing } from '@/i18n/routing'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import '@/app/globals.css'
+import type { Metadata, Viewport } from 'next';
+import { Amiri, IBM_Plex_Sans_Arabic, Inter, Playfair_Display } from 'next/font/google';
+import { notFound } from 'next/navigation';
+import '../globals.css';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Blocks';
+import { ScrollProgress } from '@/components/Motion';
+import { dirOf, getDict, isLocale, locales, staticLocaleParams } from '@/lib/i18n';
+import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Uluslararası İslami Davet Vakfı',
-    template: '%s | Uluslararası İslami Davet Vakfı',
-  },
-  description: 'Hakikat yolunda ilim, irşat ve davet faaliyetleriyle insanlığa rehberlik eden köklü bir sivil toplum kuruluşu.',
-  keywords: ['İslami Davet Vakfı', 'vakıf', 'İslam', 'davet', 'irşat', 'ilim', 'Kore daveti', 'Japonya camileri'],
-  openGraph: {
-    siteName: 'Uluslararası İslami Davet Vakfı',
-    type: 'website',
-  },
+const playfair = Playfair_Display({ subsets: ['latin', 'latin-ext'], variable: '--f-playfair', display: 'swap' });
+const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--f-inter', display: 'swap' });
+const amiri = Amiri({ subsets: ['arabic', 'latin'], weight: ['400', '700'], variable: '--f-amiri', display: 'swap' });
+const plexAr = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600'], variable: '--f-plex-ar', display: 'swap' });
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return staticLocaleParams();
 }
 
-type Props = {
-  children: React.ReactNode
-  params: Promise<{ locale: string }>
+export const viewport: Viewport = { themeColor: '#0b1f38' };
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDict(locale);
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: t.siteTitle, template: `%s · ${t.siteTitle}` },
+    description: t.siteDescription,
+    icons: { icon: '/favicon.svg' },
+    alternates: {
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/`])),
+    },
+    openGraph: { title: t.siteTitle, description: t.siteDescription, type: 'website', locale },
+  };
 }
 
-export default async function RootLayout({ children, params }: Props) {
-  const { locale } = await params
-
-  if (!hasLocale(routing.locales, locale)) {
-    notFound()
-  }
-
-  const messages = await getMessages()
-  const isRTL = locale === 'ar'
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getDict(locale);
+  const L = (p: string) => `/${locale}/${p}`;
+  const nav = [
+    { href: L(''), label: t.nav.home, mobileOnly: true },
+    { href: L('kesfet/'), label: t.nav.explore },
+    { href: L('hakkimizda/'), label: t.nav.about },
+    { href: L('teskilat/'), label: t.nav.organization },
+    { href: L('faaliyetler/'), label: t.nav.activities },
+    { href: L('istisareler/'), label: t.nav.consultations },
+    { href: L('makaleler/'), label: t.nav.articles },
+    { href: L('multimedya/'), label: t.nav.media },
+    { href: L('uyelik/'), label: t.nav.membership, mobileOnly: true },
+    { href: L('bagis/'), label: t.nav.donate },
+    { href: L('iletisim/'), label: t.nav.contact },
+  ];
 
   return (
-    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} className="scroll-smooth dark">
-      <body className="min-h-screen flex flex-col bg-[#080C10] text-[#F0F6FC] font-inter antialiased selection:bg-[#00D4B2]/30 selection:text-[#00D4B2]">
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </NextIntlClientProvider>
+    <html lang={locale} dir={dirOf(locale)} className={`${playfair.variable} ${inter.variable} ${amiri.variable} ${plexAr.variable}`}>
+      <body>
+        <noscript>
+          <style>{`.reveal,.stagger>*{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <a href="#main" className="skip-link">
+          {locale === 'tr' ? 'İçeriğe geç' : locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}
+        </a>
+        <ScrollProgress />
+        <Header locale={locale} nav={nav} brand={t.brand} tagline={t.tagline} cta={t.nav.membership} menuLabel={t.menu} />
+        <main id="main">{children}</main>
+        <Footer locale={locale} t={t} />
       </body>
     </html>
-  )
+  );
 }

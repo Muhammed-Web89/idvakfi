@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Uluslararası İslami Davet Vakfı — Web Sitesi
 
-## Getting Started
+Next.js 15 ile yapılmış, **statik** (sunucu gerektirmeyen) çok dilli site: Türkçe (`/tr`), İngilizce (`/en`), Arapça (`/ar`, sağdan sola).
 
-First, run the development server:
+## Çalıştırma
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # ilk seferde
+npm run dev          # geliştirme: http://localhost:3000/tr/
+npm run build        # yayın çıktısı → out/ klasörü
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`out/` klasörü herhangi bir hostinge (cPanel, Vercel, Netlify, GitHub Pages…) olduğu gibi yüklenebilir.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Yeni makale eklemek
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. `content/articles/tr/` içine yeni bir `.md` dosyası oluşturun (dosya adı = sayfa adresi, ör. `helal-lokma.md` → `/tr/makaleler/helal-lokma/`).
+2. Dosyanın başına şu bilgileri yazın, altına makaleyi normal metin olarak yazın:
 
-## Learn More
+```markdown
+---
+title: "Makale başlığı"
+summary: "Kartta görünen kısa özet."
+date: 2026-11-10
+category: "Davet"
+author: "İSDAV Yayın Kurulu"
+art: "book"        # görsel: globe | book | unity | meeting | sky-0 | sky-1
+---
 
-To learn more about Next.js, take a look at the following resources:
+Makale metni… **kalın**, ## ara başlık, - madde, > alıntı, tablo kullanılabilir.
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Aynı dosya adıyla `content/articles/en/` ve `content/articles/ar/` içine çevirilerini koyun (isteğe bağlı; çeviri yoksa o dilde görünmez).
+4. `npm run build` → `out/` klasörünü yeniden yükleyin.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+İstişare raporları da aynı şekilde `content/istisareler/<dil>/` içine eklenir (`number`, `speaker`, `place` alanlarıyla).
 
-## Deploy on Vercel
+## Yeni video eklemek (Multimedya)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`content/pages/media.ts` dosyasındaki `videos` listesinin **en başına** bir satır ekleyin:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+v('VIDEO_KIMLIGI', '2026-12-01', 'ibadet', 'Türkçe başlık', 'English title', 'العنوان بالعربية'),
+```
+
+Kategoriler: `ibadet`, `siyer`, `aile`, `hayat`, `gezi`. Kısa videolar için sona `{ short: true }`, öne çıkan video için `{ featured: true }` ekleyin.
+
+## Üyelik formu
+
+Üyelik formu ve Keşfet sayfasındaki “Sorunuzu Sorun” formu, başvuruları **FormSubmit** üzerinden `islamidavetvakfi@gmail.com` adresine e-posta olarak iletir.
+**İlk başvuruda** FormSubmit bu adrese bir onay e-postası gönderir; içindeki bağlantıya bir kez tıklamak yeterlidir. Adres `lib/site.ts` içindeki `formEndpoint` alanından değiştirilebilir.
+
+## Nerede ne var?
+
+| Dosya | İçerik |
+|---|---|
+| `lib/site.ts` | Adres, telefon, e-posta, IBAN, sosyal medya, kurul üyeleri |
+| `content/dict/tr.ts`, `en.ts`, `ar.ts` | Tüm sayfa metinleri |
+| `content/pages/explore.ts` | Keşfet: İslam’ı Öğren sayfası metinleri (3 dil) |
+| `content/pages/media.ts` | Multimedya video listesi |
+| `vercel.json` | Eski site adreslerinden yeni sayfalara yönlendirmeler |
+| `content/articles/`, `content/istisareler/` | Makaleler ve istişare raporları (markdown) |
+| `components/art/Art.tsx` | 2D animasyonlu SVG görseller |
+| `app/globals.css` | Tasarım sistemi (renkler, tipografi, animasyonlar) |
+
+Kişisel cep telefonları, KVKK gereği bilinçli olarak yayınlanmamıştır.
