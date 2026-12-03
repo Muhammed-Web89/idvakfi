@@ -2,19 +2,75 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/hakkimizda", "destination": "/tr/hakkimizda/", "permanent": true },
-    { "source": "/kurumsal", "destination": "/tr/hakkimizda/", "permanent": true },
-    { "source": "/organizasyon", "destination": "/tr/teskilat/", "permanent": true },
-    { "source": "/hocalarimiz", "destination": "/tr/teskilat/", "permanent": true },
-    { "source": "/faaliyetler", "destination": "/tr/faaliyetler/", "permanent": true },
-    { "source": "/raporlar", "destination": "/tr/istisareler/", "permanent": true },
-    { "source": "/makaleler", "destination": "/tr/makaleler/", "permanent": true },
-    { "source": "/makaleler/:slug", "destination": "/tr/makaleler/", "permanent": false },
-    { "source": "/uyelik", "destination": "/tr/uyelik/", "permanent": true },
-    { "source": "/iletisim", "destination": "/tr/iletisim/", "permanent": true },
-    { "source": "/ar/kurumsal", "destination": "/ar/hakkimizda/", "permanent": true },
-    { "source": "/ar/organizasyon", "destination": "/ar/teskilat/", "permanent": true },
-    { "source": "/ar/hocalarimiz", "destination": "/ar/teskilat/", "permanent": true },
-    { "source": "/ar/raporlar", "destination": "/ar/istisareler/", "permanent": true }
+    {
+      "source": "/hakkimizda/",
+      "destination": "/tr/hakkimizda/",
+      "permanent": true
+    },
+    {
+      "source": "/kurumsal/",
+      "destination": "/tr/hakkimizda/",
+      "permanent": true
+    },
+    {
+      "source": "/organizasyon/",
+      "destination": "/tr/teskilat/",
+      "permanent": true
+    },
+    {
+      "source": "/hocalarimiz/",
+      "destination": "/tr/teskilat/",
+      "permanent": true
+    },
+    {
+      "source": "/faaliyetler/",
+      "destination": "/tr/faaliyetler/",
+      "permanent": true
+    },
+    {
+      "source": "/raporlar/",
+      "destination": "/tr/istisareler/",
+      "permanent": true
+    },
+    {
+      "source": "/makaleler/",
+      "destination": "/tr/makaleler/",
+      "permanent": true
+    },
+    {
+      "source": "/makaleler/:slug/",
+      "destination": "/tr/makaleler/",
+      "permanent": false
+    },
+    {
+      "source": "/uyelik/",
+      "destination": "/tr/uyelik/",
+      "permanent": true
+    },
+    {
+      "source": "/iletisim/",
+      "destination": "/tr/iletisim/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/kurumsal/",
+      "destination": "/ar/hakkimizda/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/organizasyon/",
+      "destination": "/ar/teskilat/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/hocalarimiz/",
+      "destination": "/ar/teskilat/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/raporlar/",
+      "destination": "/ar/istisareler/",
+      "permanent": true
+    }
   ]
 }
