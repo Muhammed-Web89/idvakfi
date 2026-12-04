@@ -1,4 +1,4 @@
-import { octagram, polar, rng, rosette, starPolygon } from './geo';
+import { crescent, octagram, polar, rng, rosette, starPolygon } from './geo';
 
 const GOLD = '#d9b965';
 const GOLD_SOFT = '#efe0b6';
@@ -138,9 +138,12 @@ export function PatternBg({ className = 'page-hero-pattern', opacity = 0.09, id 
     <svg className={className} width="100%" height="100%" aria-hidden="true">
       <defs>
         <pattern id={id} width="80" height="80" patternUnits="userSpaceOnUse">
-          <path d={octagram(40, 40, 22)} fill="none" stroke={GOLD} strokeWidth="0.8" />
-          <circle cx="40" cy="40" r="6" fill="none" stroke={GOLD} strokeWidth="0.8" />
-          <path d="M0 0 L18 18 M80 0 L62 18 M0 80 L18 62 M80 80 L62 62" stroke={GOLD} strokeWidth="0.8" />
+          {/* Ortada hilal, köşelerde (komşu karolarla birleşen) küçük yıldızlar */}
+          <path d={crescent(40, 40, 14, 11.5, 6.5)} fill="none" stroke={GOLD} strokeWidth="0.9" />
+          {[[0, 0], [80, 0], [0, 80], [80, 80]].map(([x, y]) => (
+            <path key={`${x}-${y}`} d={starPolygon(x, y, 4.5, 8, 3)} fill="none" stroke={GOLD} strokeWidth="0.7" />
+          ))}
+          <circle cx="58" cy="26" r="1.1" fill={GOLD} />
         </pattern>
         <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />

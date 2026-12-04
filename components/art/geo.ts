@@ -42,3 +42,19 @@ export function polar(cx: number, cy: number, r: number, deg: number) {
   const a = (deg * Math.PI) / 180;
   return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
 }
+
+/**
+ * Hilal (yeni ay) yolu: (cx,cy) merkezli R yarıçaplı daireden,
+ * `ang` yönünde `d` kadar kaydırılmış r yarıçaplı daire çıkarılır.
+ */
+export function crescent(cx: number, cy: number, R: number, r: number, d: number, ang = -40) {
+  const a = (ang * Math.PI) / 180;
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  const x = (d * d - r * r + R * R) / (2 * d);
+  const h = Math.sqrt(Math.max(0, R * R - x * x));
+  const p1 = [cx + x * ux - h * uy, cy + x * uy + h * ux];
+  const p2 = [cx + x * ux + h * uy, cy + x * uy - h * ux];
+  const f = (p: number[]) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`;
+  return `M${f(p1)} A${R} ${R} 0 1 1 ${f(p2)} A${r} ${r} 0 1 0 ${f(p1)}Z`;
+}
