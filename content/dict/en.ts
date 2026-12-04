@@ -12,6 +12,7 @@ const en: typeof tr = {
     home: 'Home',
     explore: 'Explore',
     media: 'Media',
+    books: 'Publications',
     about: 'About',
     organization: 'Organisation',
     activities: 'Activities',
@@ -154,6 +155,12 @@ const en: typeof tr = {
       title: 'Our latest videos',
       lead: 'Talks, short reminders and the “In the Footsteps of Islam” journeys.',
       link: 'All videos',
+    },
+    books: {
+      eyebrow: 'Publications',
+      title: 'Coming soon from the printer',
+      lead: 'Our new books on faith, da‘wah, the unity of the ummah and the family are being printed.',
+      link: 'All publications',
     },
     articles: {
       eyebrow: 'Articles',

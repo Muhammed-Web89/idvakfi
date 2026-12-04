@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon';
 import { Counter } from '@/components/Motion';
 import { getEntries } from '@/lib/content';
 import { videos } from '@/content/pages/media';
+import { books } from '@/content/pages/books';
 import { getDict } from '@/lib/i18n';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -251,6 +252,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
       )}
+
+      {/* BOOKS */}
+      <section className="section section--navy">
+        <PatternBg id="bks" />
+        <div className="container" style={{ position: 'relative' }}>
+          <SectionHead eyebrow={h.books.eyebrow} title={h.books.title} lead={h.books.lead} />
+          <div className="book-shelf stagger">
+            {books.slice(0, 4).map((b) => (
+              <Link href={L('yayinlar/')} key={b.slug} className="book-shelf-item">
+                <img src={b.covers[0]} alt={b.subtitle ? `${b.title}: ${b.subtitle}` : b.title} loading="lazy" decoding="async" width={600} height={900} />
+              </Link>
+            ))}
+          </div>
+          <div className="center mt-l reveal">
+            <Link href={L('yayinlar/')} className="btn btn--gold">
+              {h.books.link}
+              <Icon name="arrow" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* MEDIA */}
       <section className="section">

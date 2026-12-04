@@ -48,6 +48,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     { href: L('faaliyetler/'), label: t.nav.activities },
     { href: L('istisareler/'), label: t.nav.consultations },
     { href: L('makaleler/'), label: t.nav.articles },
+    { href: L('yayinlar/'), label: t.nav.books },
     { href: L('multimedya/'), label: t.nav.media },
     { href: L('uyelik/'), label: t.nav.membership, mobileOnly: true },
     { href: L('bagis/'), label: t.nav.donate },

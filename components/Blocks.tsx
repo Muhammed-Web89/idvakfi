@@ -126,6 +126,7 @@ export function Footer({ locale, t }: { locale: string; t: Dict }) {
             <h4>{t.footer.content}</h4>
             <ul>
               <li><Link href={L('makaleler/')}>{t.nav.articles}</Link></li>
+              <li><Link href={L('yayinlar/')}>{t.nav.books}</Link></li>
               <li><Link href={L('multimedya/')}>{t.nav.media}</Link></li>
               <li><Link href={L('istisareler/')}>{t.nav.consultations}</Link></li>
               <li><Link href={L('bagis/')}>{t.nav.donate}</Link></li>

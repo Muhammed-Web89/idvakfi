@@ -45,6 +45,12 @@ v('VIDEO_KIMLIGI', '2026-12-01', 'ibadet', 'Türkçe başlık', 'English title',
 
 Kategoriler: `ibadet`, `siyer`, `aile`, `hayat`, `gezi`. Kısa videolar için sona `{ short: true }`, öne çıkan video için `{ featured: true }` ekleyin.
 
+## Yeni kitap eklemek (Yayınlar)
+
+1. Kapak görselini `public/kitaplar/` klasörüne koyun (ör. `yeni-kitap.jpg`).
+2. `content/pages/books.ts` dosyasındaki `books` listesine bir kayıt ekleyin.
+3. Kitap matbaadan çıkınca `status: 'matbaada'` değerini `status: 'yayinda'` yapın; isterseniz `buyUrl` ile satış bağlantısı ekleyin. Kitap otomatik olarak “Yayınlanan kitaplarımız” bölümüne geçer.
+
 ## Üyelik formu
 
 Üyelik formu ve Keşfet sayfasındaki “Sorunuzu Sorun” formu, başvuruları **FormSubmit** üzerinden `islamidavetvakfi@gmail.com` adresine e-posta olarak iletir.

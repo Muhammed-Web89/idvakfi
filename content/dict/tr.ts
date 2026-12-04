@@ -10,6 +10,7 @@ const tr = {
     home: 'Ana Sayfa',
     explore: 'Keşfet',
     media: 'Multimedya',
+    books: 'Yayınlar',
     about: 'Hakkımızda',
     organization: 'Teşkilat',
     activities: 'Faaliyetler',
@@ -153,6 +154,12 @@ const tr = {
       title: 'Son videolarımız',
       lead: 'Sohbetler, kısa hatırlatmalar ve “İslam’ın İzinde” gezileri.',
       link: 'Tüm videolar',
+    },
+    books: {
+      eyebrow: 'Yayınlarımız',
+      title: 'Yakında matbaadan çıkıyor',
+      lead: 'İman, davet, ümmetin birliği ve aile üzerine hazırladığımız yeni kitaplar baskı aşamasında.',
+      link: 'Tüm yayınlar',
     },
     articles: {
       eyebrow: 'Makaleler',
